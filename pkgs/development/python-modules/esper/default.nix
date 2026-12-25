@@ -8,15 +8,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "esper";
-  version = "3.7";
+  version = "3.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "benmoran56";
     repo = "esper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dOeF1CyWcR1wLjO0rTjBq6piJN8QXae4dBK4akdQIjk=";
+    hash = "sha256-DX1Q8MZ0k9a2PBFqjZJyK/CV4zGB8mttfqspgPYKnu0=";
   };
+
+  postPatch = ''
+   substituteInPlace pyproject.toml \
+     --replace-fail "flit_core >=3.2,<4" "flit_core"
+  '';
 
   build-system = [ flit-core ];
 
